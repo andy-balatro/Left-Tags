@@ -1,17 +1,18 @@
 [manifest]
-version = "1.2.1"
+version = "1.3.0"
 priority = 0
 
 # Append the mod to the end of the game's main.lua. By then add_tag, Node, Tag and Controller
-# are defined, so the mod can replace and wrap them. left_tags.lua goes first: it defines the
-# LeftTags table settings.lua uses.
+# are defined, so the mod can replace and wrap them. left_tags.lua goes before
+# settings.lua: it defines the LeftTags table settings.lua uses. andys_mods.lua is the
+# settings tab Andy's mods share.
 [[patches]]
 [patches.copy]
 target = "main.lua"
 position = "append"
-sources = ["left_tags.lua", "settings.lua"]
+sources = ["andys_mods.lua", "left_tags.lua", "settings.lua"]
 
-# Add the mod's tab to the settings menu, the way Cartomancer adds its own.
+# Add the mod's page to the "Andy's Mods" tab of the settings menu (see andys_mods.lua).
 [[patches]]
 [patches.pattern]
 target = "functions/UI_definitions.lua"
